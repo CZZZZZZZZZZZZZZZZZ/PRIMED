@@ -52,7 +52,6 @@ You may omit `--RAG_dir` when all reference losses are disabled. Add these optio
 --image_loss 0 --text_loss 0 --ablation_loss_2 0 --ita 0 --feature_mse 0
 ```
 
-The default `--image_error raise` policy reports unreadable images as errors. With `--image_error skip`, unreadable samples are dropped rather than replaced by other samples. Review the warnings because this can change the number of evaluated samples.
 
 Each run writes its results to a separate directory under `--output_dir`, together with `run_config.json`. Result matrices are saved after each completed training/evaluation stage.
 
