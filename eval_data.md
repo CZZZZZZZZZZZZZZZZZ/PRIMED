@@ -4,10 +4,8 @@
 This document records the **release and download URLs for the 15 main PRIMED datasets** in Sections 1 and 2, and retains information about extended experiments, reference data, and local preprocessing. The task list is based on the launch scripts and saved training results in `Biomed_CLIP_group`, rather than treating every file in the data directories as training data.
 
 - **Main experiments: 15 datasets**, comprising nine HieraMedTransfer tasks and six MedXtreme tasks.
-- **Extended experiments: three datasets**, Br35H, ORAL, and SARS-COV-2, which appear as training tasks in the saved rebuttal result matrices.
 - **Reference and replay data** are listed separately: the medical RAG image-text corpus, fixed medical references, natural-image reference text, GIFT synthetic data, and iCaRL exemplars.
-- **Not counted as recorded training tasks:** `odir5k` and `aod+odir5k`. The loaders support them, but they do not appear as training tasks in the currently saved results.
-- This document covers traceable fine-tuning and reference data for this project, **not the complete historical pretraining corpora of the loaded foundation models**.
+
 
 > **Public availability does not imply unrestricted use.** Some datasets require an account, an access application, or acceptance of research-use terms. They should not all be described as unrestricted open-source data. Links below prioritize publishers, author repositories, or explicitly identified mirrors. Complete packages have not been downloaded in bulk; consult the source pages for access and usage conditions.
 >
