@@ -79,13 +79,3 @@ python RAG_find.py \
 
 The embedding API can also be configured through `PRIMED_EMBEDDING_API_URL` and `PRIMED_EMBEDDING_MODEL`. `--stages A` does not load CLIP, but still requires the embedding API and retrieval corpus.
 
-## Regression Tests
-
-From the repository root, run the following command in a Python environment with the project dependencies and pytest installed:
-
-```sh
-CUDA_VISIBLE_DEVICES='' PYTHONDONTWRITEBYTECODE=1 \
-  python -m pytest tests -q -p no:cacheprovider
-```
-
-The tests use small CPU models and temporary images. They do not download checkpoints or access the embedding API, and they do not replace GPU experiments with the actual BiomedCLIP model and complete datasets.
