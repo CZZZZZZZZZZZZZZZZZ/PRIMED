@@ -8,13 +8,6 @@ PRIMED training, evaluation, and RAG retrieval for continual learning with medic
 - Training entry point: `main.py`
 - Retrieval entry point: `RAG_find.py`
 
-## Prerequisites
-
-Prepare the BiomedCLIP model configuration and weights, dataset images, and JSON annotations locally. When reference losses are enabled, you also need the RAG reference CSV/JSON files and the images they reference. Datasets and model weights are not included in this repository.
-
-The main model configuration and checkpoint must be local files. OpenCLIP loads tokenizers and other dependencies according to the model configuration; prepare the corresponding caches before running offline. Never commit account passwords, access tokens, or private keys.
-
-The default task sequence contains nine datasets. Use `--dataset_name` to select the other six-dataset sequence; the default configuration does not train all 15 datasets in one run.
 
 ## Configure Model and Data Paths
 
