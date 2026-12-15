@@ -6,13 +6,6 @@ This document records the **release and download URLs for the 15 main PRIMED dat
 - **Main experiments: 15 datasets**, comprising nine HieraMedTransfer tasks and six MedXtreme tasks.
 
 
-## Confirmed ISIC Source
-
-- **Project task name:** `isic2024`
-- **Source actually used:** the Kaggle mirror **All ISIC data (20240629)**, published by `tomooinubushi`.
-- **Dataset URL:** <https://www.kaggle.com/datasets/tomooinubushi/all-isic-data-20240629>
-- **Confirmation:** On **December 15, 2026**, the project owner confirmed that the previously listed candidate mirror was the source used. It is therefore no longer marked as an unconfirmed source.
-- **Version distinction:** Do not confuse this mirror with the official ISIC 2024 competition package. The local project uses a processed 33-class dataset and its own JSON splits. Confirmation of the source does not imply an image-by-image comparison of the public package and local data.
 
 ## 1. Main Experiment I: HieraMedTransfer (Nine Datasets)
 
