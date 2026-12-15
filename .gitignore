@@ -1,0 +1,16 @@
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+.vscode/
+.venv/
+.env
+.env.*
+result/
+results/
+*.pt
+*.pth
+*.bin
+*.pem
+*.key
+*.local.json
