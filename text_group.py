@@ -8,10 +8,10 @@ text_group = {
         "This is a photo of proliferative retinopathy."
     ],
 
-    # Glaucoma
+    # AIROGS class order: NRG (non-referable), RG (referable).
     'airogs':[
-        "This is a photo of Non-Glaucoma.",
-        "This is a photo of Glaucoma."
+        "This is a fundus image classified as non-referable glaucoma.",
+        "This is a fundus image classified as referable glaucoma."
     ],
 
     # ROP-Retinopathy of prematurity
@@ -56,14 +56,15 @@ text_group = {
         "This is a photo of pneumonia X-ray.",
     ],
 
+    # Keep annotation order; NGT indices 5 and 6 mean incompletely imaged and normal.
     'ranzcr':[
         "This is a photo of an endotracheal tube placed incorrectly.",
         "This is a photo of an endotracheal tube placed in a borderline abnormal position.",
         "This is a photo of a normally placed endotracheal tube.",
         "This is a photo of a nasogastric tube placed incorrectly.",
         "This is a photo of a nasogastric tube placed in a borderline abnormal position.",
-        "This is a photo of a nasogastric tube with placement inconclusive due to imaging quality.",
-        "This is a photo of a nasogastric tube placed in a borderline normal position.",
+        "This is a photo of an incompletely imaged nasogastric tube.",
+        "This is a photo of a normally placed nasogastric tube.",
         "This is a photo of a central venous catheter placed incorrectly.",
         "This is a photo of a central venous catheter placed in a borderline abnormal position.",
         "This is a photo of a normally placed central venous catheter.",
@@ -149,16 +150,17 @@ text_group = {
         "This is a photo of other ocular diseases or abnormalities."
     ],
 
+    # NCT class order: ADI, BACK, DEB, LYM, MUC, MUS, NORM, STR, TUM.
     'nctcrche100k':[
-        "This is a photo of colorectal adenocarcinoma tissue.",
-        "This is a photo of background stroma.",
+        "This is a photo of adipose tissue.",
+        "This is a photo of background.",
         "This is a photo of debris in colorectal tissue.",
         "This is a photo of lymphocytes.",
-        "This is a photo of mucosal tissue.",
-        "This is a photo of muscular tissue.",
-        "This is a photo of normal colorectal tissue.",
-        "This is a photo of stromal tissue.",
-        "This is a photo of colorectal tumor tissue."
+        "This is a photo of mucus.",
+        "This is a photo of smooth muscle tissue.",
+        "This is a photo of normal colon mucosa.",
+        "This is a photo of cancer-associated stroma.",
+        "This is a photo of colorectal adenocarcinoma epithelium."
     ],
 
     'isic2024':[
