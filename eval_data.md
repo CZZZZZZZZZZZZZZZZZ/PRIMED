@@ -1,123 +1,123 @@
-# PRIMED 数据集网址记录
+# PRIMED Dataset URLs
 
-整理日期：**2026-12-15**。
+Compiled on **December 15, 2026**.
 
-本文件集中记录 PRIMED **15 个主实验数据集的发布 / 下载网址**（第 1、2 节），并保留已有的扩展实验、参考数据和本地处理说明。任务范围依据 `Biomed_CLIP_group` 的启动脚本及现存训练结果，不将数据目录中的所有文件都算作训练数据。
+This document records the **release and download URLs for the 15 main PRIMED datasets** in Sections 1 and 2, and retains information about extended experiments, reference data, and local preprocessing. The task list is based on the launch scripts and saved training results in `Biomed_CLIP_group`, rather than treating every file in the data directories as training data.
 
-- **主实验：15 个数据集**，即 HieraMedTransfer 的 9 个任务和 MedXtreme 的 6 个任务。
-- **扩展实验：3 个数据集**，即 Br35H、ORAL、SARS-COV-2；现存 rebuttal 结果矩阵中有这些训练任务。
-- **参考 / 回放数据**另外列出：医学 RAG 图文库、固定医学参考集、自然图像参考文本、GIFT 合成数据和 iCaRL exemplars。
-- **不列入已使用任务：** `odir5k`、`aod+odir5k`。它们有加载支持，但当前保存的训练结果中没有对应任务。
-- 本文件覆盖本项目可追溯的微调和参考数据，**不包括所加载基础模型的全部历史预训练语料**。
+- **Main experiments: 15 datasets**, comprising nine HieraMedTransfer tasks and six MedXtreme tasks.
+- **Extended experiments: three datasets**, Br35H, ORAL, and SARS-COV-2, which appear as training tasks in the saved rebuttal result matrices.
+- **Reference and replay data** are listed separately: the medical RAG image-text corpus, fixed medical references, natural-image reference text, GIFT synthetic data, and iCaRL exemplars.
+- **Not counted as recorded training tasks:** `odir5k` and `aod+odir5k`. The loaders support them, but they do not appear as training tasks in the currently saved results.
+- This document covers traceable fine-tuning and reference data for this project, **not the complete historical pretraining corpora of the loaded foundation models**.
 
-> **公开下载不等于可无限制使用。** 部分数据要求登录、申请访问或接受研究用途协议，不能统称为无需授权的“开源数据”。以下优先提供发布方、作者仓库或明确标记的镜像入口；未批量下载完整数据包，实际访问与使用条件以来源页面为准。
+> **Public availability does not imply unrestricted use.** Some datasets require an account, an access application, or acceptance of research-use terms. They should not all be described as unrestricted open-source data. Links below prioritize publishers, author repositories, or explicitly identified mirrors. Complete packages have not been downloaded in bulk; consult the source pages for access and usage conditions.
 >
-> **公开原始数据不等于本地处理版本。** 本地重命名、抽帧、标签映射及 JSON 划分不会随原始数据自动提供。名称有歧义或来源版本尚未确认的项目已显式标注，不将候选链接写成已经证明完全一致的来源。
+> **Public source data is not the same as the locally processed version.** Local renaming, frame extraction, label mappings, and JSON splits are not automatically included in the original releases. Ambiguous names and unconfirmed source versions are marked explicitly; a candidate URL is not presented as a verified exact match.
 
-## 已确认的 ISIC 数据来源
+## Confirmed ISIC Source
 
-- **项目任务名：** `isic2024`
-- **实际使用的数据来源：** Kaggle 镜像 **All ISIC data (20240629)**，发布者 `tomooinubushi`。
-- **数据网址：** <https://www.kaggle.com/datasets/tomooinubushi/all-isic-data-20240629>
-- **确认依据：** 用户于 **2026-12-15** 确认此前列出的“候选镜像”就是实际使用的来源，因此本文不再将其标为待确认来源。
-- **版本区分：** 不要将上述镜像与 ISIC 2024 官方竞赛包混为一谈；本地使用的是项目处理后的 33 类数据和 JSON 划分。来源确认不代表已完成公开包与本地数据的逐图校验。
+- **Project task name:** `isic2024`
+- **Source actually used:** the Kaggle mirror **All ISIC data (20240629)**, published by `tomooinubushi`.
+- **Dataset URL:** <https://www.kaggle.com/datasets/tomooinubushi/all-isic-data-20240629>
+- **Confirmation:** On **December 15, 2026**, the project owner confirmed that the previously listed candidate mirror was the source used. It is therefore no longer marked as an unconfirmed source.
+- **Version distinction:** Do not confuse this mirror with the official ISIC 2024 competition package. The local project uses a processed 33-class dataset and its own JSON splits. Confirmation of the source does not imply an image-by-image comparison of the public package and local data.
 
-## 1. 主实验一：HieraMedTransfer（9 个数据集）
+## 1. Main Experiment I: HieraMedTransfer (Nine Datasets)
 
-| 代码中的任务名 | 实际数据集 / 本地使用内容 | 公开下载入口 | 获取与版本说明 |
+| Task name in code | Dataset / locally used content | Public download source | Access and version notes |
 |---|---|---|---|
-| `ranzcr` | RANZCR CLiP：胸部 X-ray 导管 / 管线位置，11 个多标签输出 | [Kaggle 官方竞赛数据](https://www.kaggle.com/competitions/ranzcr-clip-catheter-line-classification/data) | 登录并接受竞赛规则后获取图像及 `train.csv`；提交模板不是真实标注。 |
-| `chexchonet` | CheXchoNet：具有超声心动图相关标注的胸部 X-ray；本地按 `slvh`、`dlv` 组合为 4 类 | [PhysioNet 官方数据集 v1.0.0](https://physionet.org/content/chexchonet/1.0.0/) | **受控访问**；按 PhysioNet 页面完成账号认证和数据使用协议，不能保证匿名直接下载。 |
-| `pd` | COVID19, pneumonia and normal chest X-ray PA dataset；本地为 COVID / normal / pneumonia 三分类 | [Mendeley Data 原始发布 v1](https://data.mendeley.com/datasets/jctsfj2sfn/1) | 下载该发布页中的数据；本地来源文件夹为 `COVID19_Pneumonia_Normal_Chest_Xray_PA_Dataset`，不是单独的二分类 Chest X-Ray Pneumonia 数据集。 |
-| `breakhis` | BreaKHis：乳腺组织病理；本地合并为 benign / malignant 两类 | [UFPR 官方发布与下载页](https://web.inf.ufpr.br/vri/databases/breast-cancer-histopathological-database-breakhis/) | 使用 BreaKHis 图像包；保留病例编号和放大倍数信息。 |
-| `chaoyang` | Chaoyang：结直肠组织病理图像，4 类 | [作者数据发布页](https://bupt-ai-cz.github.io/HSA-NRL/) · [作者 GitHub / 数据说明](https://github.com/bupt-ai-cz/HSA-NRL) | 从作者页面的下载入口获取；作者仓库列有非商业使用及再分发限制。 |
-| `nucls` | **实际为 GasHisSDB 的 160×160 子集**，Normal / Abnormal 两类 | [GasHisSDB 作者 Figshare 发布页](https://figshare.com/articles/dataset/GasHisSDB/15066147) | **不要按任务名下载 NuCLS 来替代。** 本地转换脚本明确读取 `NuCLS/GasHisSDB/160`；公开包还包含其他尺寸子集。 |
-| `eyepacs` | EyePACS 糖尿病视网膜病变，5 类；本地使用 resized 版本 | [与本地缓存对应的 Hugging Face 打包版](https://huggingface.co/datasets/bumbledeep/eyepacs) · [上游 resized 数据](https://www.kaggle.com/datasets/tanlikesmath/diabetic-retinopathy-resized) · [原始竞赛](https://www.kaggle.com/competitions/diabetic-retinopathy-detection/data) | 优先使用 `bumbledeep/eyepacs` 复现当前输入；本地缓存明确记录了这个仓库 ID。它不等同于直接使用原始全分辨率竞赛包。 |
-| `airogs` | Rotterdam EyePACS AIROGS：眼底青光眼筛查；本地 NRG / RG 两类 | [官方挑战说明](https://airogs.grand-challenge.org/data-and-challenge/) · [Zenodo 数据记录](https://zenodo.org/records/5793241) | Zenodo 数据记录为**受限文件访问**，须按页面申请；本地按公开训练部分整理为 train / val / test。 |
-| `farfum-rop` | FARFUM-RoP：早产儿视网膜病变；本地 normal / pre_plus / plus 三类 | [作者 Figshare 数据集合](https://figshare.com/collections/FARFUM-RoP/6721269) · [原始数据论文 / Data availability](https://www.nature.com/articles/s41597-024-03897-7) | 获取各患者图像包及标签文件；本地原始材料包括 `patient01`–`patient68`、`Dataset_Labels.xlsx`。 |
+| `ranzcr` | RANZCR CLiP: catheter and line placement in chest X-rays; 11 multi-label outputs | [Official Kaggle competition data](https://www.kaggle.com/competitions/ranzcr-clip-catheter-line-classification/data) | Sign in and accept the competition rules to obtain the images and `train.csv`. The submission template is not ground-truth annotation. |
+| `chexchonet` | CheXchoNet: chest X-rays with echocardiography-related annotations; locally organized into four classes using combinations of `slvh` and `dlv` | [Official PhysioNet release v1.0.0](https://physionet.org/content/chexchonet/1.0.0/) | **Controlled access.** Complete the account credentialing and data-use requirements listed on PhysioNet; anonymous direct downloads are not guaranteed. |
+| `pd` | COVID19, pneumonia and normal chest X-ray PA dataset; locally used as COVID / normal / pneumonia classification | [Original Mendeley Data release v1](https://data.mendeley.com/datasets/jctsfj2sfn/1) | Download the data from this release. The local source folder is `COVID19_Pneumonia_Normal_Chest_Xray_PA_Dataset`, not the separate binary Chest X-Ray Pneumonia dataset. |
+| `breakhis` | BreaKHis breast histopathology; locally grouped into benign / malignant classes | [Official UFPR release and download page](https://web.inf.ufpr.br/vri/databases/breast-cancer-histopathological-database-breakhis/) | Use the BreaKHis image package and retain patient identifiers and magnification information. |
+| `chaoyang` | Chaoyang colorectal histopathology images; four classes | [Authors' dataset page](https://bupt-ai-cz.github.io/HSA-NRL/) · [Authors' GitHub repository and data information](https://github.com/bupt-ai-cz/HSA-NRL) | Follow the download instructions on the authors' pages. The repository specifies restrictions on commercial use and redistribution. |
+| `nucls` | **Actually the 160×160 subset of GasHisSDB**, with Normal / Abnormal classes | [Authors' GasHisSDB release on Figshare](https://figshare.com/articles/dataset/GasHisSDB/15066147) | **Do not substitute NuCLS based on the task name.** The local conversion script explicitly reads `NuCLS/GasHisSDB/160`; the public package also contains other image sizes. |
+| `eyepacs` | EyePACS diabetic retinopathy; five classes; the local project uses a resized version | [Hugging Face package matching the local cache](https://huggingface.co/datasets/bumbledeep/eyepacs) · [Upstream resized data](https://www.kaggle.com/datasets/tanlikesmath/diabetic-retinopathy-resized) · [Original competition](https://www.kaggle.com/competitions/diabetic-retinopathy-detection/data) | Prefer `bumbledeep/eyepacs` when reproducing the current inputs; the local cache records this repository ID. It is not equivalent to directly using the original full-resolution competition package. |
+| `airogs` | Rotterdam EyePACS AIROGS glaucoma screening; locally used as NRG / RG classification | [Official challenge information](https://airogs.grand-challenge.org/data-and-challenge/) · [Zenodo data record](https://zenodo.org/records/5793241) | The Zenodo record is documented here as requiring restricted file access; follow the access instructions on the source page. The local project reorganizes the public training portion into train / val / test splits. |
+| `farfum-rop` | FARFUM-RoP retinopathy of prematurity; locally used as normal / pre_plus / plus classification | [Authors' Figshare collection](https://figshare.com/collections/FARFUM-RoP/6721269) · [Original data paper and data availability](https://www.nature.com/articles/s41597-024-03897-7) | Obtain the patient image packages and labels. Local source materials include `patient01`–`patient68` and `Dataset_Labels.xlsx`. |
 
-## 2. 主实验二：MedXtreme（6 个数据集）
+## 2. Main Experiment II: MedXtreme (Six Datasets)
 
-| 代码中的任务名 | 实际数据集 / 本地使用内容 | 公开下载入口 | 获取与版本说明 |
+| Task name in code | Dataset / locally used content | Public download source | Access and version notes |
 |---|---|---|---|
-| `aod` | Augemnted Ocular Diseases / Augmented Ocular Diseases，8 类眼底图像 | [数据发布者 Kaggle 页面](https://www.kaggle.com/datasets/nurmukhammed7/augemnted-ocular-diseases) | URL 的 `augemnted` 是发布页本身的拼写；本地原始压缩包同名。这里是 **AOD**，不是 `odir5k` 或 `aod+odir5k`。 |
-| `bmc` | Bone Marrow Cell Classification / Bone-Marrow-Cytomorphology_MLL，21 类 | [TCIA 原始数据集合](https://www.cancerimagingarchive.net/collection/bone-marrow-cytomorphology_mll/) · [原始数据 DOI](https://doi.org/10.7937/TCIA.AXH3-T579) · [与本地缓存对应的 HF 打包版](https://huggingface.co/datasets/ekim15/bone_marrow_cell_dataset) | 本地转换脚本读取 HF parquet 格式；缓存明确记录 `ekim15/bone_marrow_cell_dataset`。原始 TCIA 数据与镜像的打包方式、划分可能不同。 |
-| `isic2024` | All ISIC data (20240629)；本地为 33 类 ISIC 皮肤图像版本，81,722 条记录 | [实际使用的 Kaggle 镜像：All ISIC data (20240629)](https://www.kaggle.com/datasets/tomooinubushi/all-isic-data-20240629) | **用户已确认使用该镜像。** 以此链接作为项目数据来源入口；训练 / 验证 / 测试划分仍以本地 JSON 为准，不用同名的 ISIC 2024 官方竞赛包替代。 |
-| `nctcrche100k` | NCT-CRC-HE-100K：结直肠病理组织块，9 类 | [作者 Zenodo 原始发布](https://zenodo.org/records/1214456) · [与本地下载脚本对应的 HF 镜像](https://huggingface.co/datasets/DykeF/NCTCRCHE100K) | 当前转换脚本读取颜色标准化的 `NCT-CRC-HE-100K-png`；不要误用 `NONORM` 或单独的 `CRC-VAL-HE-7K` 代替这 100K 图像。 |
-| `NIH-Chest-X-ray-dataset` | NIH ChestX-ray14 / ChestX-ray8；本地编码为 14 个疾病标签加 `No Finding`，共 15 个输出 | [Google Cloud 官方托管与下载说明](https://docs.cloud.google.com/healthcare-api/docs/resources/public-datasets/nih-chest) · [NIH 数据 Kaggle 发布页](https://www.kaggle.com/datasets/nih-chest-xrays/data) | 获取图像及 `Data_Entry_2017.csv`；本地标签映射以 annotation 的 `class_names` 为准，不能把 15 个输出解释成 15 种疾病。 |
-| `PITVIS` | PitVis-2023：垂体手术内镜视频与步骤标注；本地抽帧为 15 类 | [作者 HF 数据仓库 / 下载](https://huggingface.co/datasets/UCL-WEISS/PitVis-2023) · [作者 GitHub](https://github.com/dreets/pitvis) | 本地缓存明确记录该 HF 仓库。需要视频、步骤标注并按本地规则抽帧；作者数据卡列出 CC BY-NC-ND 4.0，使用前阅读完整条款。 |
+| `aod` | Augemnted Ocular Diseases / Augmented Ocular Diseases; eight fundus-image classes | [Publisher's Kaggle page](https://www.kaggle.com/datasets/nurmukhammed7/augemnted-ocular-diseases) | `augemnted` is the spelling in the original URL and local archive name. This task uses **AOD**, not `odir5k` or `aod+odir5k`. |
+| `bmc` | Bone Marrow Cell Classification / Bone-Marrow-Cytomorphology_MLL; 21 classes | [Original TCIA collection](https://www.cancerimagingarchive.net/collection/bone-marrow-cytomorphology_mll/) · [Original dataset DOI](https://doi.org/10.7937/TCIA.AXH3-T579) · [HF package matching the local cache](https://huggingface.co/datasets/ekim15/bone_marrow_cell_dataset) | The local conversion script reads HF parquet files, and the cache records `ekim15/bone_marrow_cell_dataset`. Packaging and splits may differ between the TCIA release and the mirror. |
+| `isic2024` | All ISIC data (20240629); the local version contains 33 skin-image classes and 81,722 records | [Kaggle mirror actually used: All ISIC data (20240629)](https://www.kaggle.com/datasets/tomooinubushi/all-isic-data-20240629) | **The project owner confirmed this mirror was used.** Use this URL as the project source. Local JSON files define the train / val / test splits; do not replace this source with the official ISIC 2024 competition package. |
+| `nctcrche100k` | NCT-CRC-HE-100K colorectal histopathology tissue patches; nine classes | [Authors' original Zenodo release](https://zenodo.org/records/1214456) · [HF mirror referenced by the local download script](https://huggingface.co/datasets/DykeF/NCTCRCHE100K) | The current conversion script reads the color-normalized `NCT-CRC-HE-100K-png` data. Do not substitute `NONORM` or the separate `CRC-VAL-HE-7K` dataset for these 100K images. |
+| `NIH-Chest-X-ray-dataset` | NIH ChestX-ray14 / ChestX-ray8; locally encoded as 14 disease labels plus `No Finding`, for 15 outputs | [Official Google Cloud hosting and download instructions](https://docs.cloud.google.com/healthcare-api/docs/resources/public-datasets/nih-chest) · [NIH data on Kaggle](https://www.kaggle.com/datasets/nih-chest-xrays/data) | Obtain the images and `Data_Entry_2017.csv`. Use annotation `class_names` as the authority for local label mappings; 15 outputs do not mean 15 diseases. |
+| `PITVIS` | PitVis-2023 pituitary surgery endoscopy videos and step annotations; locally converted to frames with 15 classes | [Authors' HF dataset repository](https://huggingface.co/datasets/UCL-WEISS/PitVis-2023) · [Authors' GitHub repository](https://github.com/dreets/pitvis) | The local cache records this HF repository. Obtain the videos and step annotations, then extract frames according to the local pipeline. The authors' data card lists CC BY-NC-ND 4.0; read the complete terms before use. |
 
-## 3. 已记录的扩展实验（3 个数据集）
+## 3. Recorded Extended Experiments (Three Datasets)
 
-这三项出现在 `Biomed_CLIP_group/result/rebuttal/` 的训练结果中，**不是 PRIMED 默认 9 任务**。当前 PRIMED 的路径字典和任务文本也不完整支持这些扩展项，需要另行配置后才能运行。
+These tasks appear in training results under `Biomed_CLIP_group/result/rebuttal/`. They are **not part of the default nine-task PRIMED sequence**. The current PRIMED path mappings and class prompts do not fully cover these extensions, so additional configuration is required.
 
-| 代码中的任务名 | 数据集 / 本地使用内容 | 公开下载入口 | 获取与版本说明 |
+| Task name in code | Dataset / locally used content | Public download source | Access and version notes |
 |---|---|---|---|
-| `Br35H` | Br35H: Brain Tumor Detection 2020；本地 no / yes 二分类 MRI | [作者 Kaggle 发布页](https://www.kaggle.com/datasets/ahmedhamada0/brain-tumor-detection) | 本地共 3,000 条记录，已重命名并重新划分；当前任务使用分类标签，不是肿瘤定位标注。 |
-| `oral` | ORAL：Calculus、Data caries、Gingivitis、Mouth Ulcer、Tooth Discoloration、hypodontia 六分类 | [公开同名数据发布页 / 候选来源](https://www.kaggle.com/datasets/salman69sajid/oral-diseases) | **原始发布版本待确认。** 本地只有处理后图像、JSON 和标签说明；未保存足以逐图追溯该发布页版本的源清单，不能保证下载后立即得到本地相同样本。 |
-| `SARS-COV-2` | SARS-CoV-2 CT-scan Dataset；COVID / non-COVID 二分类 CT | [数据发布者 Kaggle 页面](https://www.kaggle.com/datasets/plameneduardo/sarscov2-ctscan-dataset) | 本地使用重新命名和划分后的图像；以本地 JSON 标签说明核对类别顺序。 |
+| `Br35H` | Br35H: Brain Tumor Detection 2020; locally used as no / yes MRI classification | [Author's Kaggle page](https://www.kaggle.com/datasets/ahmedhamada0/brain-tumor-detection) | The local version has 3,000 records with renamed images and new splits. This task uses classification labels, not tumor-localization annotations. |
+| `oral` | ORAL: six classes named Calculus, Data caries, Gingivitis, Mouth Ulcer, Tooth Discoloration, and hypodontia | [Public dataset with the same name / candidate source](https://www.kaggle.com/datasets/salman69sajid/oral-diseases) | **The original release version remains unconfirmed.** Only processed images, JSON files, and label descriptions are available locally. No source manifest sufficient to establish image-level correspondence was retained, so downloading this release is not guaranteed to reproduce the local samples immediately. |
+| `SARS-COV-2` | SARS-CoV-2 CT-scan Dataset; COVID / non-COVID classification | [Publisher's Kaggle page](https://www.kaggle.com/datasets/plameneduardo/sarscov2-ctscan-dataset) | The project uses renamed images and local splits. Check class order against the local JSON label descriptions. |
 
-## 4. 本地标注规模
+## 4. Local Annotation Counts
 
-下表是 `/home/dataset2/czz_data/med_CL/JSON/*_annotation.json` 中的**记录条数**，仅用于确认当前项目使用的数据版本。它不是公开发布包的官方样本数，也不保证记录均对应唯一图像；下载原数据后不能直接假定会得到相同计数。
+The table below lists **record counts** in `/home/dataset2/czz_data/med_CL/JSON/*_annotation.json`, solely to identify the local data versions used by this project. These are not official release counts, and records are not guaranteed to represent unique images. Do not assume that downloading the original data will automatically produce the same counts.
 
-| 实验组 | 任务名 | train | val | test |
+| Experiment group | Task name | train | val | test |
 |---|---|---:|---:|---:|
-| 主实验一 | `ranzcr` | 26,932 | 3,366 | 3,367 |
-| 主实验一 | `chexchonet` | 57,271 | 7,159 | 7,159 |
-| 主实验一 | `pd` | 3,660 | 456 | 459 |
-| 主实验一 | `breakhis` | 6,327 | 790 | 791 |
-| 主实验一 | `chaoyang` | 4,926 | 616 | 618 |
-| 主实验一 | `nucls` | 26,627 | 3,328 | 3,329 |
-| 主实验一 | `eyepacs` | 28,086 | 3,511 | 3,511 |
-| 主实验一 | `airogs` | 81,153 | 10,144 | 10,145 |
-| 主实验一 | `farfum-rop` | 1,226 | 153 | 154 |
-| 主实验二 | `aod` | 11,847 | 1,477 | 1,489 |
-| 主实验二 | `bmc` | 137,092 | 17,146 | 17,135 |
-| 主实验二 | `isic2024` | 65,360 | 8,203 | 8,159 |
-| 主实验二 | `nctcrche100k` | 79,994 | 10,002 | 10,004 |
-| 主实验二 | `NIH-Chest-X-ray-dataset` | 89,696 | 11,212 | 11,212 |
-| 主实验二 | `PITVIS` | 96,006 | 12,002 | 12,010 |
-| 扩展实验 | `Br35H` | 2,400 | 300 | 300 |
-| 扩展实验 | `oral` | 9,852 | 1,229 | 1,239 |
-| 扩展实验 | `SARS-COV-2` | 1,984 | 247 | 250 |
+| Main I | `ranzcr` | 26,932 | 3,366 | 3,367 |
+| Main I | `chexchonet` | 57,271 | 7,159 | 7,159 |
+| Main I | `pd` | 3,660 | 456 | 459 |
+| Main I | `breakhis` | 6,327 | 790 | 791 |
+| Main I | `chaoyang` | 4,926 | 616 | 618 |
+| Main I | `nucls` | 26,627 | 3,328 | 3,329 |
+| Main I | `eyepacs` | 28,086 | 3,511 | 3,511 |
+| Main I | `airogs` | 81,153 | 10,144 | 10,145 |
+| Main I | `farfum-rop` | 1,226 | 153 | 154 |
+| Main II | `aod` | 11,847 | 1,477 | 1,489 |
+| Main II | `bmc` | 137,092 | 17,146 | 17,135 |
+| Main II | `isic2024` | 65,360 | 8,203 | 8,159 |
+| Main II | `nctcrche100k` | 79,994 | 10,002 | 10,004 |
+| Main II | `NIH-Chest-X-ray-dataset` | 89,696 | 11,212 | 11,212 |
+| Main II | `PITVIS` | 96,006 | 12,002 | 12,010 |
+| Extended | `Br35H` | 2,400 | 300 | 300 |
+| Extended | `oral` | 9,852 | 1,229 | 1,239 |
+| Extended | `SARS-COV-2` | 1,984 | 247 | 250 |
 
-## 5. 训练中的参考、检索及回放数据
+## 5. Reference, Retrieval, and Replay Data
 
-下列数据不是额外的下游分类任务；是否参与损失取决于所选方法。**没有证据表明本地派生文件存在公开发布包时，不提供虚构的“一键下载链接”。**
+The resources below are not additional downstream classification tasks. Whether they contribute to the loss depends on the selected method. **No fictional one-click download links are provided for local derived files without evidence of a public release.**
 
-| 数据 / 本地文件 | 用途 | 上游公开入口 | 复现当前项目还需要什么 |
+| Data / local file | Purpose | Public upstream source | Additional requirements for reproduction |
 |---|---|---|---|
-| 本地 `open_pmc_18M/pmc_18M` 医学图文库，以及 `RAG/Embedding/17M_all.pt` | PRIMED 的医学检索候选库；本地文稿描述了 PubMed 文献采集、分图、caption 处理和嵌入构建 | [PubMed Central Open Access Subset](https://pmc.ncbi.nlm.nih.gov/tools/openftlist/) · [PMC 批量获取说明](https://pmc.ncbi.nlm.nih.gov/tools/ftp/) · [BIOMEDICA 作者项目](https://biomedica.cs.stanford.edu/) | **本地约 18M 的处理版本 / 嵌入文件未找到可核实的公开下载链接。** 这些是上游来源与参考处理项目，不等于本地库；需要保留或发布项目自己的图像清单、处理脚本、caption 和索引版本。不要用公开 PMC-OA、PMC-15M 或 BIOMEDICA 的其他版本冒充完全相同的数据。 |
-| `RAG/caption_csv/TOP100/` | PRIMED 按领域和已学任务选择的图文参考样本 | 上一行医学图文库的派生结果；检索入口为本项目 `RAG_find.py` | 需要检索语料、查询文本 `label_text.json`、检索 / 重排设置和每条 CSV 对应的 JSON；未发现独立公开发布包。 |
-| `RAG/RAGmed_ref.csv` | 固定医学参考样本；由相关基线或统一参考变体使用 | 同上，PMC 医学图文库派生子集 | 当前 CSV 为 87,000 条记录；需要 CSV 中所引用的图像和 caption，单独拿到 CSV 不等于拿到图像数据。 |
-| `RAG/normal_ref.csv`，其中路径形如 `cc_data/val/...` | 自然图像参考文本，ZSCL / SND 等实现使用；主入口加载它不代表所有方法都将其送入损失 | [Conceptual Captions 官方发布页](https://ai.google.com/research/ConceptualCaptions/) · [Google 作者项目](https://github.com/google-research-datasets/conceptual-captions) | 按加载器名称和路径判断为 Conceptual Captions 参考子集，**精确来源 / 版本仍须核对原始清单**。本地 CSV 为 5,910 条；原始网页图像可能失效。当前 PRIMED 核心实现主要使用 RAG 配对文本，而不是把这一子集当成新的分类任务。 |
-| `RAG/caption_csv/t2i/gift.csv` | GIFT 基线使用的合成图像与文本 | 项目内 `../Biomed_CLIP_group/t2i.py` 生成，并由 `RAG/caption_csv/t2i/merge.py` 整理 | 当前 CSV 为 2,195 条记录。它是**生成数据而不是另一个公开真实图像数据集**；复现需保留提示词、生成模型、随机种子、生成参数和实际输出。 |
-| `RAG/caption_csv/icarl/` | iCaRL 从已学任务训练集选择的 exemplars / 回放样本 | 本文件第 1–3 节中的对应训练数据；项目内 `../Biomed_CLIP_group/herd_get.py` | 不需要寻找额外的公开数据集；需要相同训练划分、特征模型和 exemplar 选择配置。 |
+| Local `open_pmc_18M/pmc_18M` medical image-text corpus and `RAG/Embedding/17M_all.pt` | Candidate corpus for PRIMED medical retrieval. Local manuscript materials describe PubMed article collection, figure splitting, caption processing, and embedding construction. | [PubMed Central Open Access Subset](https://pmc.ncbi.nlm.nih.gov/tools/openftlist/) · [PMC bulk-download information](https://pmc.ncbi.nlm.nih.gov/tools/ftp/) · [BIOMEDICA authors' project](https://biomedica.cs.stanford.edu/) | **No verified public download URL was found for the local approximately 18M processed version or its embedding file.** These links identify upstream sources and a related processing project, not the exact local corpus. Preserve or release the project's image manifest, processing scripts, captions, and index version. Do not present other public PMC-OA, PMC-15M, or BIOMEDICA versions as identical. |
+| `RAG/caption_csv/TOP100/` | Image-text references selected by PRIMED according to domains and previously learned tasks | Derived from the medical image-text corpus above; retrieval entry point: `RAG_find.py` | Requires the retrieval corpus, query text in `label_text.json`, retrieval/reranking settings, and the JSON paired with each CSV. No separate public package was identified. |
+| `RAG/RAGmed_ref.csv` | Fixed medical reference samples used by related baselines or uniform-reference variants | A derived subset of the PMC medical image-text corpus above | The current CSV contains 87,000 records. The referenced images and captions are also required; the CSV alone is not the image dataset. |
+| `RAG/normal_ref.csv`, with paths such as `cc_data/val/...` | Natural-image reference text used by implementations such as ZSCL and SND. Loading it in a shared entry point does not mean every method uses it in its loss. | [Official Conceptual Captions release](https://ai.google.com/research/ConceptualCaptions/) · [Google authors' project](https://github.com/google-research-datasets/conceptual-captions) | Loader names and paths suggest a Conceptual Captions reference subset, but **the exact source and version still require verification against the original manifest**. The local CSV contains 5,910 records; original web image URLs may expire. The current PRIMED implementation primarily uses RAG-paired text rather than treating this subset as a new classification task. |
+| `RAG/caption_csv/t2i/gift.csv` | Synthetic images and text used by the GIFT baseline | Generated by `../Biomed_CLIP_group/t2i.py` and organized by `RAG/caption_csv/t2i/merge.py` | The current CSV contains 2,195 records. This is **generated data, not another public real-image dataset**. Reproduction requires the prompts, generation model, random seed, generation settings, and actual outputs. |
+| `RAG/caption_csv/icarl/` | Exemplars / replay samples selected by iCaRL from previously learned training tasks | Corresponding training datasets in Sections 1–3; project script: `../Biomed_CLIP_group/herd_get.py` | No additional public dataset is needed. Reproduction requires the same training splits, feature model, and exemplar-selection configuration. |
 
-## 6. 使用前必须对齐的名称与版本
+## 6. Names and Versions to Align Before Use
 
-1. **`nucls` ≠ 当前目录里实际使用的 NuCLS 原始数据库。** 本地 `task1/patho/NuCLS/try.py` 的输入是 `GasHisSDB/160`，本清单据此提供 GasHisSDB 下载链接。
-2. **`aod` ≠ `odir5k`。** AOD 的本地压缩包名为 `augemnted-ocular-diseases.zip`，现存 task2 结果也记录的是 `aod`；不要因为同属眼底数据就替换成 ODIR。
-3. **`isic2024` 的来源已由用户确认：All ISIC data (20240629) Kaggle 镜像。** 使用本文给出的 `tomooinubushi/all-isic-data-20240629` 网址；本地有 33 个类，包含 `AIMP`、`acrochordon`、`nevus` 等，项目内标签与划分以 annotation 为准。
-4. **ORAL 的公开来源版本尚未核实。** 表中提供同名公开下载入口，但本地重命名后的文件和原始发布清单尚未建立逐图对应关系。
-5. **先下载，再执行对应转换并生成 annotation。** 原始包的官方划分、目录和标签顺序不一定与本地项目一致。对于本文未能确认的来源或派生数据，需要补充来源清单才能严格复现。
+1. **The `nucls` task does not use the original NuCLS database.** The local `task1/patho/NuCLS/try.py` script reads `GasHisSDB/160`, which is why this document links to GasHisSDB.
+2. **`aod` is not `odir5k`.** The local AOD archive is named `augemnted-ocular-diseases.zip`, and the saved task2 results record `aod`. Do not replace it with ODIR merely because both contain fundus images.
+3. **The source for `isic2024` has been confirmed by the project owner: the All ISIC data (20240629) Kaggle mirror.** Use the `tomooinubushi/all-isic-data-20240629` URL listed above. The local version has 33 classes, including `AIMP`, `acrochordon`, and `nevus`; annotations define the project's labels and splits.
+4. **The public source version for ORAL remains unconfirmed.** The table links to a public release with the same name, but image-level correspondence between the renamed local files and the original release manifest has not been established.
+5. **Download the source data, then apply the corresponding conversion and generate annotations.** Official splits, directory layouts, and label ordering may differ from the local project. Unconfirmed sources and derived data require additional provenance manifests for exact reproduction.
 
-## 7. 当前代码如何找到这些数据
+## 7. How the Code Locates the Data
 
-- 标注目录：`/home/dataset2/czz_data/med_CL/JSON/`。
-- 每个任务的标注命名：`<dataset_name>_annotation.json`，包含 `data.train`、`data.val`、`data.test`；记录通常为 `[relative_image_path, label]`。
-- 本地已配置的图像根目录：`../Biomed_CLIP_group/dataset/json_dataloader.py` 中的 `dataset_dict`。
-- 原始数据转换脚本通常位于对应数据根目录的 `try.py`；这些脚本**不都包含在 PRIMED 代码目录内**。
-- PRIMED 通过 `--json_dir`、`--RAG_dir` 和 `--dataset_roots` 指定本地标注、参考库及图像根目录；模型通过 `--model_config` / `--model_weights` 配置。未配置时明确报错，具体用法见 `FIXES.md`。
-- 所有任务清单不表示 PRIMED 当前代码可以不经配置一次性运行全部 18 个任务；扩展任务还需要相应路径映射和类别文本。
+- Local annotation directory: `/home/dataset2/czz_data/med_CL/JSON/`.
+- Annotation filename per task: `<dataset_name>_annotation.json`, containing `data.train`, `data.val`, and `data.test`. Records usually follow `[relative_image_path, label]`.
+- Existing local image-root mappings are in `dataset_dict` in `../Biomed_CLIP_group/dataset/json_dataloader.py`.
+- Original conversion scripts are typically named `try.py` under the corresponding dataset roots. **Not all of these scripts are included in the PRIMED code directory.**
+- PRIMED uses `--json_dir`, `--RAG_dir`, and `--dataset_roots` for annotations, references, and image roots, and `--model_config` / `--model_weights` for the model. Missing configuration raises explicit errors; see `README.md` for usage.
+- Listing all tasks does not mean that the current PRIMED code can run all 18 tasks without additional configuration. Extended tasks also require their path mappings and class prompts.
 
-### 纳入清单的本地证据
+### Local Evidence Supporting This List
 
-- 主实验任务：`../Biomed_CLIP_group/run_paper_main_experiments.bash`。
-- 训练与参考数据加载：`../Biomed_CLIP_group/main.py`、`../Biomed_CLIP_group/model/`。
-- 实际结果任务名：`../Biomed_CLIP_group/result/` 下的结果矩阵，扩展任务位于 `result/rebuttal/`。
-- 明确的镜像来源：EyePACS、BMC、PitVis 本地 `.hfd/repo_metadata.json`；NCT 的本地下载脚本。
-- 图像/标签规模：`/home/dataset2/czz_data/med_CL/JSON/` 中的当前 annotation，而不是网页中的原始发行规模。
+- Main experiment tasks: `../Biomed_CLIP_group/run_paper_main_experiments.bash`.
+- Training and reference-data loading: `../Biomed_CLIP_group/main.py` and `../Biomed_CLIP_group/model/`.
+- Recorded training task names: result matrices under `../Biomed_CLIP_group/result/`; extended tasks are in `result/rebuttal/`.
+- Explicit mirror provenance: local `.hfd/repo_metadata.json` files for EyePACS, BMC, and PitVis, and the local NCT download script.
+- Image/label counts: current annotations under `/home/dataset2/czz_data/med_CL/JSON/`, rather than official release counts from websites.
 
-> 本文件只整理数据名称、获取入口和版本关系，不表示已经下载所有公开包，也不替代各数据集自己的许可、引用要求和原始发布说明。
+> This document records dataset names, access URLs, and version relationships. It does not claim that all public packages have been downloaded and does not replace each dataset's license, citation requirements, or original release documentation.

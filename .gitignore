@@ -14,3 +14,6 @@ results/
 *.pem
 *.key
 *.local.json
+
+# Local-only implementation notes.
+/FIXES.md
