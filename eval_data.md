@@ -1,6 +1,5 @@
 # PRIMED Dataset URLs
 
-Compiled on **December 15, 2026**.
 
 This document records the **release and download URLs for the 15 main PRIMED datasets** in Sections 1 and 2, and retains information about extended experiments, reference data, and local preprocessing. The task list is based on the launch scripts and saved training results in `Biomed_CLIP_group`, rather than treating every file in the data directories as training data.
 
@@ -47,42 +46,10 @@ This document records the **release and download URLs for the 15 main PRIMED dat
 | `NIH-Chest-X-ray-dataset` | NIH ChestX-ray14 / ChestX-ray8; locally encoded as 14 disease labels plus `No Finding`, for 15 outputs | [Official Google Cloud hosting and download instructions](https://docs.cloud.google.com/healthcare-api/docs/resources/public-datasets/nih-chest) · [NIH data on Kaggle](https://www.kaggle.com/datasets/nih-chest-xrays/data) | Obtain the images and `Data_Entry_2017.csv`. Use annotation `class_names` as the authority for local label mappings; 15 outputs do not mean 15 diseases. |
 | `PITVIS` | PitVis-2023 pituitary surgery endoscopy videos and step annotations; locally converted to frames with 15 classes | [Authors' HF dataset repository](https://huggingface.co/datasets/UCL-WEISS/PitVis-2023) · [Authors' GitHub repository](https://github.com/dreets/pitvis) | The local cache records this HF repository. Obtain the videos and step annotations, then extract frames according to the local pipeline. The authors' data card lists CC BY-NC-ND 4.0; read the complete terms before use. |
 
-## 3. Recorded Extended Experiments (Three Datasets)
 
-These tasks appear in training results under `Biomed_CLIP_group/result/rebuttal/`. They are **not part of the default nine-task PRIMED sequence**. The current PRIMED path mappings and class prompts do not fully cover these extensions, so additional configuration is required.
 
-| Task name in code | Dataset / locally used content | Public download source | Access and version notes |
-|---|---|---|---|
-| `Br35H` | Br35H: Brain Tumor Detection 2020; locally used as no / yes MRI classification | [Author's Kaggle page](https://www.kaggle.com/datasets/ahmedhamada0/brain-tumor-detection) | The local version has 3,000 records with renamed images and new splits. This task uses classification labels, not tumor-localization annotations. |
-| `oral` | ORAL: six classes named Calculus, Data caries, Gingivitis, Mouth Ulcer, Tooth Discoloration, and hypodontia | [Public dataset with the same name / candidate source](https://www.kaggle.com/datasets/salman69sajid/oral-diseases) | **The original release version remains unconfirmed.** Only processed images, JSON files, and label descriptions are available locally. No source manifest sufficient to establish image-level correspondence was retained, so downloading this release is not guaranteed to reproduce the local samples immediately. |
-| `SARS-COV-2` | SARS-CoV-2 CT-scan Dataset; COVID / non-COVID classification | [Publisher's Kaggle page](https://www.kaggle.com/datasets/plameneduardo/sarscov2-ctscan-dataset) | The project uses renamed images and local splits. Check class order against the local JSON label descriptions. |
 
-## 4. Local Annotation Counts
-
-The table below lists **record counts** in `/home/dataset2/czz_data/med_CL/JSON/*_annotation.json`, solely to identify the local data versions used by this project. These are not official release counts, and records are not guaranteed to represent unique images. Do not assume that downloading the original data will automatically produce the same counts.
-
-| Experiment group | Task name | train | val | test |
-|---|---|---:|---:|---:|
-| Main I | `ranzcr` | 26,932 | 3,366 | 3,367 |
-| Main I | `chexchonet` | 57,271 | 7,159 | 7,159 |
-| Main I | `pd` | 3,660 | 456 | 459 |
-| Main I | `breakhis` | 6,327 | 790 | 791 |
-| Main I | `chaoyang` | 4,926 | 616 | 618 |
-| Main I | `nucls` | 26,627 | 3,328 | 3,329 |
-| Main I | `eyepacs` | 28,086 | 3,511 | 3,511 |
-| Main I | `airogs` | 81,153 | 10,144 | 10,145 |
-| Main I | `farfum-rop` | 1,226 | 153 | 154 |
-| Main II | `aod` | 11,847 | 1,477 | 1,489 |
-| Main II | `bmc` | 137,092 | 17,146 | 17,135 |
-| Main II | `isic2024` | 65,360 | 8,203 | 8,159 |
-| Main II | `nctcrche100k` | 79,994 | 10,002 | 10,004 |
-| Main II | `NIH-Chest-X-ray-dataset` | 89,696 | 11,212 | 11,212 |
-| Main II | `PITVIS` | 96,006 | 12,002 | 12,010 |
-| Extended | `Br35H` | 2,400 | 300 | 300 |
-| Extended | `oral` | 9,852 | 1,229 | 1,239 |
-| Extended | `SARS-COV-2` | 1,984 | 247 | 250 |
-
-## 5. Reference, Retrieval, and Replay Data
+## 3. Reference, Retrieval, and Replay Data
 
 The resources below are not additional downstream classification tasks. Whether they contribute to the loss depends on the selected method. **No fictional one-click download links are provided for local derived files without evidence of a public release.**
 
@@ -95,29 +62,3 @@ The resources below are not additional downstream classification tasks. Whether 
 | `RAG/caption_csv/t2i/gift.csv` | Synthetic images and text used by the GIFT baseline | Generated by `../Biomed_CLIP_group/t2i.py` and organized by `RAG/caption_csv/t2i/merge.py` | The current CSV contains 2,195 records. This is **generated data, not another public real-image dataset**. Reproduction requires the prompts, generation model, random seed, generation settings, and actual outputs. |
 | `RAG/caption_csv/icarl/` | Exemplars / replay samples selected by iCaRL from previously learned training tasks | Corresponding training datasets in Sections 1–3; project script: `../Biomed_CLIP_group/herd_get.py` | No additional public dataset is needed. Reproduction requires the same training splits, feature model, and exemplar-selection configuration. |
 
-## 6. Names and Versions to Align Before Use
-
-1. **The `nucls` task does not use the original NuCLS database.** The local `task1/patho/NuCLS/try.py` script reads `GasHisSDB/160`, which is why this document links to GasHisSDB.
-2. **`aod` is not `odir5k`.** The local AOD archive is named `augemnted-ocular-diseases.zip`, and the saved task2 results record `aod`. Do not replace it with ODIR merely because both contain fundus images.
-3. **The source for `isic2024` has been confirmed by the project owner: the All ISIC data (20240629) Kaggle mirror.** Use the `tomooinubushi/all-isic-data-20240629` URL listed above. The local version has 33 classes, including `AIMP`, `acrochordon`, and `nevus`; annotations define the project's labels and splits.
-4. **The public source version for ORAL remains unconfirmed.** The table links to a public release with the same name, but image-level correspondence between the renamed local files and the original release manifest has not been established.
-5. **Download the source data, then apply the corresponding conversion and generate annotations.** Official splits, directory layouts, and label ordering may differ from the local project. Unconfirmed sources and derived data require additional provenance manifests for exact reproduction.
-
-## 7. How the Code Locates the Data
-
-- Local annotation directory: `/home/dataset2/czz_data/med_CL/JSON/`.
-- Annotation filename per task: `<dataset_name>_annotation.json`, containing `data.train`, `data.val`, and `data.test`. Records usually follow `[relative_image_path, label]`.
-- Existing local image-root mappings are in `dataset_dict` in `../Biomed_CLIP_group/dataset/json_dataloader.py`.
-- Original conversion scripts are typically named `try.py` under the corresponding dataset roots. **Not all of these scripts are included in the PRIMED code directory.**
-- PRIMED uses `--json_dir`, `--RAG_dir`, and `--dataset_roots` for annotations, references, and image roots, and `--model_config` / `--model_weights` for the model. Missing configuration raises explicit errors; see `README.md` for usage.
-- Listing all tasks does not mean that the current PRIMED code can run all 18 tasks without additional configuration. Extended tasks also require their path mappings and class prompts.
-
-### Local Evidence Supporting This List
-
-- Main experiment tasks: `../Biomed_CLIP_group/run_paper_main_experiments.bash`.
-- Training and reference-data loading: `../Biomed_CLIP_group/main.py` and `../Biomed_CLIP_group/model/`.
-- Recorded training task names: result matrices under `../Biomed_CLIP_group/result/`; extended tasks are in `result/rebuttal/`.
-- Explicit mirror provenance: local `.hfd/repo_metadata.json` files for EyePACS, BMC, and PitVis, and the local NCT download script.
-- Image/label counts: current annotations under `/home/dataset2/czz_data/med_CL/JSON/`, rather than official release counts from websites.
-
-> This document records dataset names, access URLs, and version relationships. It does not claim that all public packages have been downloaded and does not replace each dataset's license, citation requirements, or original release documentation.
